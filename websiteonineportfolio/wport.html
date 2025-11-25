@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Digital Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom right, #eef2f3, #8e9eab);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f49d9d, #9c0a0a);
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      font-weight: 600;
+    }
+
+    nav {
+      background-color: #2f3640;
+      text-align: center;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ad0404;
+      text-shadow: 0 0 8px #ff6a6a;
+    }
+
+    section {
+      background: white;
+      margin: 40px auto;
+      max-width: 900px;
+      border-radius: 15px;
+      padding: 30px 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #2c3e50;
+      border-left: 6px solid #4ca1af;
+      padding-left: 10px;
+      font-size: 1.6em;
+    }
+
+    #about img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      display: block;
+      margin: 20px auto;
+      border: 4px solid #dbfaff;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .carousel-container {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 10px;
+    }
+
+    .carousel-container::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .carousel-container::-webkit-scrollbar-thumb {
+      background: #b3010a;
+      border-radius: 5px;
+    }
+
+    .card {
+      flex: 0 0 250px;
+      background: white;
+      border-radius: 10px;
+      text-align: center;
+      scroll-snap-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox:target {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: white;
+      text-decoration: none;
+    }
+
+    .close:hover {
+      color: #ff0000;
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 2.5rem;
+      text-decoration: none;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 5px;
+      user-select: none;
+    }
+
+    .prev:hover, .next:hover {
+      background: rgba(76, 161, 175, 0.7);
+    }
+
+    .prev {
+      left: 20px;
+    }
+
+    .next {
+      right: 20px;
+    }
+
+    footer {
+      text-align: center;
+      background: #2c3e50;
+      color: white;
+      padding: 15px 0;
+      margin-top: 30px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>My Digital Portfolio</h1>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#projects">Projects</a>
+    <a href="#reflections">Reflections</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello.<b>I am Mark Guillien B. Ranola</b>, a <b>first-year BSEMC</b> student at the Manuel S. <b>Enverga University Foundation</b>. I am passionate about creativity and technology—an aspiring animator and a potential future coder who is driven by the process of bringing ideas to life through both art and programming.</p>
+    <img src="contents/profilepic.jpg" alt="My Photo">
+  </section>
+
+  <section id="certificates">
+    <h2>My Certificates</h2>
+    <p>Click a certificate to enlarge and inspect it. Scroll sideways to browse.</p>
+
+    <div class="carousel-container">
+      <a href="#img1" class="card">
+        <img src="contents/Coursera python1_page-0001.jpg" alt="Certificate 1">
+        <h3>Python Part 1</h3>
+        <p>Completed a beginner-friendly course on Python fundamentals.</p>
+      </a>
+
+      <a href="#img2" class="card">
+        <img src="contents/Coursera python2real.png" alt="Certificate 2">
+        <h3>Python Part 2</h3>
+        <p>Learned more advanced Python concepts.</p>
+      </a>
+
+      <a href="#img3" class="card">
+        <img src="contents/Coursera python3.png" alt="Certificate 3">
+        <h3>Python Part 3</h3>
+        <p>Continuation of the Python course series.</p>
+      </a>
+
+      <a href="#img4" class="card">
+        <img src="contents/Coursera python1_page-0001.jpg" alt="Certificate 3">
+        <h3>Python Part 4</h3>
+        <p>Final part of the Python course series.</p>
+      </a>
+
+      <a href="#img5" class="card">
+        <img src="contents/Coursera building a website.png" alt="Certificate 4">
+        <h3>Building a Website</h3>
+        <p>Introduction to HTML, CSS, and Bootstrap.</p>
+      </a>
+
+      <a href="#img6" class="card">
+        <img src="contents/Coursera Ai ethics.png" alt="Certificate 5">
+        <h3>Ai Ethics</h3>
+        <p>Course about Ethics in using Ai.</p>
+      </a>
+    </div>
+
+    <div id="img1" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <a href="#img4" class="prev">&#10094;</a>
+      <img src="contents/Coursera python1_page-0001.jpg" alt="Certificate 1">
+      <a href="#img2" class="next">&#10095;</a>
+    </div>
+
+    <div id="img2" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <a href="#img1" class="prev">&#10094;</a>
+      <img src="contents/Coursera python2real.png" alt="Certificate 2">
+      <a href="#img3" class="next">&#10095;</a>
+    </div>
+
+    <div id="img3" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <a href="#img2" class="prev">&#10094;</a>
+      <img src="contents/Coursera python3.png" alt="Certificate 3">
+      <a href="#img4" class="next">&#10095;</a>
+    </div>
+
+    <div id="img4" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <a href="#img2" class="prev">&#10094;</a>
+      <img src="contents/Coursera python1_page-0001.jpg" alt="Certificate 3">
+      <a href="#img4" class="next">&#10095;</a>
+    </div>
+
+    <div id="img5" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <a href="#img3" class="prev">&#10094;</a>
+      <img src="contents/Coursera building a website.png" alt="Certificate 4">
+      <a href="#img1" class="next">&#10095;</a>
+    </div>
+
+    <div id="img6" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <a href="#img3" class="prev">&#10094;</a>
+      <img src="contents/Coursera Ai ethics.png" alt="Certificate 5">
+      <a href="#img1" class="next">&#10095;</a>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project">
+      <h3>Project 1: Art Showcase</h3>
+      <div style="width:100%; max-width:600px; margin:auto; border-radius:10px; overflow:hidden; background:#ccc; display:flex; align-items:center; justify-content:center; height:300px;">
+        <img src="contents/Character design project.jpg" alt="Project 1 Image" style="width:100%; height:100%; object-fit:cover;" onerror="this.onerror=null; this.style.display='none'; this.parentElement.textContent='Image Placeholder';">
+      </div>
+      <p style="text-align:center; margin-top:10px;">Character Design for Pygame.</p>
+    </div>
+
+    <div class="project" style="margin-top:30px;">
+      <h3>Project 2: Game Showcase</h3>
+      <div style="width:100%; max-width:600px; margin:auto; border-radius:10px; overflow:hidden; background:#ccc; display:flex; align-items:center; justify-content:center; height:300px;">
+        <video controls style="width:100%; height:100%; border-radius:10px;">
+          <source src="contents/PYGAME PROJECT.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p style="text-align:center; margin-top:10px;">The game made in Pygame !</p>
+    </div>
+  </section>
+
+  <section id="reflections">
+    <h2>Reflections</h2>
+    <p style="text-align: justify;">Creating this digital portfolio has allowed me to apply what I learned in web design and organization as a BSEMC student. Through building this site, I was able to put classroom concepts into practice and see how they work in an actual project. The process also highlighted how art and coding can work together, showing me how creativity and technical skills connect to produce meaningful and visually engaging work.
+
+    Developing this website taught me the value of clear structure, thoughtful presentation, and intentional design when showcasing my work. It serves as both a reflection of my progress and a space I can continue to update as I grow in my skills and experiences as a multimedia student.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:markguillen@gmail.com">markguillen@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/markcodewhat" target="_blank">github.com/markcodewhat</a></p>
+  </section>
+
+  <footer>
+    <p>Thank you For reviewing my portfolio!</p>
+  </footer>
+</body>
+</html>
